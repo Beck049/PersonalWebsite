@@ -71,9 +71,10 @@ onUnmounted(() => {
   gap: 20px;
 }
 .what-i-do h2 {
-  font-size: 3rem;
-  color: var(--accent-1);
-  font-weight: bolder;
+  font-family: var(--font-mono);
+  font-size: 2.6rem;
+  color: var(--primary);
+  font-weight: 800;
 }
 .what-i-do-list {
   display: flex;

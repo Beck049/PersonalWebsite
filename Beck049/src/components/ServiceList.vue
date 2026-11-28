@@ -74,9 +74,9 @@
   <style scoped>
   /* Container: Responsive Grid Layout */
   .service-list {
-    display: grid; /* Enables CSS Grid */
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Dynamic columns */
-    gap: 20px; /* Spacing between grid items */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
     padding: 20px;
     border-radius: 15px;
   }
@@ -85,35 +85,42 @@
   .service-card {
     display: flex;
     flex-direction: column;
-    background: var(--primary); /* Card background */
-    color: var(--gray-text); /* Text color */
-    border-radius: 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--content-color);
+    border-radius: 14px;
     padding: 20px;
     text-align: center;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Subtle shadow for the cards */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+  .service-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-3px);
   }
   
   /* Thumbnail Styling */
   .service-thumbnail {
     width: 100%;
-    aspect-ratio: 5/4 ; /* make sure square */
+    aspect-ratio: 5/4;
     margin: 0 auto 15px;
-    background: #ccc;
-    border-radius: 5px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
   }
   
   /* Card Name */
   .service-name {
     font-size: 18px;
-    font-weight: bold;
-    color: #89c4f4; /* Light blue text for the name */
+    font-weight: 700;
+    color: var(--primary);
     margin-bottom: 10px;
   }
   
   /* Card Description */
   .service-description {
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.6;
     margin-bottom: 15px;
     text-align: left;
     flex-grow: 1;
@@ -123,25 +130,35 @@
   .service-footer {
     display: flex;
     flex-direction: row;
-    justify-content: flex-start; /* Aligns the icons in the center */
+    justify-content: flex-start;
     gap: 10px;
-    margin-top:auto;
+    margin-top: auto;
   }
   .service-links {
     display: flex;
     flex-direction: row;
-    background: var(--gray-text);
-    border-radius: 10px;
-    gap: 5px;
+    align-items: center;
+    padding: 6px 12px;
+    background: rgba(34, 211, 238, 0.1);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    color: var(--primary);
+    border-radius: 8px;
+    gap: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
   }
-  .service-links p{
-    font-size:12px;
+  .service-links:hover {
+    background: rgba(34, 211, 238, 0.18);
+    border-color: var(--primary);
+  }
+  .service-links p {
+    font-family: var(--font-mono);
+    font-size: 12px;
     align-content: center;
   }
-  /* Responsive Design Tweaks (Optional) */
   @media (max-width: 768px) {
     .service-card {
-      padding: 10px;
+      padding: 14px;
     }
   }
   </style>

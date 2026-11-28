@@ -109,10 +109,21 @@ onUnmounted(() => {
 .card {
     width: 340px;
     height: 600px;
-    border: 1px solid var(--gray-text);
+    border: 1px solid rgba(34, 211, 238, 0.28);
     border-radius: 20px;
-    transition: transform 0.1s linear;
+    background: linear-gradient(155deg, rgba(16, 23, 38, 0.94), rgba(9, 12, 18, 0.98));
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        0 0 30px rgba(34, 211, 238, 0.08);
+    transition: transform 0.1s linear, box-shadow 0.3s ease, border-color 0.3s ease;
     transform-style: preserve-3d;
+    cursor: pointer;
+}
+.card:hover {
+    border-color: rgba(34, 211, 238, 0.5);
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.7),
+        0 0 36px rgba(34, 211, 238, 0.15);
 }
 @media (max-width: 320px){
     .card {
@@ -128,7 +139,7 @@ onUnmounted(() => {
     width: 100%;
     height: 100%;
     border-radius: 20px;
-    padding: 20px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -140,28 +151,40 @@ onUnmounted(() => {
     display: flex;
     justify-content: center;
     align-items: center;
-
-    background: var(--gray-text);
+    background: linear-gradient(155deg, #0f172a, #090c12);
+    border: 1px solid rgba(34, 211, 238, 0.3);
     transform: rotateY(180deg);
+}
+
+.card-back img {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 14px;
+    box-shadow: 0 0 24px rgba(34, 211, 238, 0.2);
 }
 
 /* Head Group */
 .head-group {
     display: grid;
     place-items: center;
-    padding: 15px;
+    gap: 10px;
+    padding: 12px;
 }
 
 .head-group__img {
-    width: 160px;
-    height: 160px;
-    background: #CDCDCD;
+    width: 150px;
+    height: 150px;
+    background:
+      radial-gradient(circle at 35% 30%, rgba(34, 211, 238, 0.25), rgba(15, 23, 42, 0.95) 70%);
+    border: 2px solid rgba(34, 211, 238, 0.45);
+    box-shadow: 0 0 28px rgba(34, 211, 238, 0.18), inset 0 0 24px rgba(34, 211, 238, 0.1);
     border-radius: 100px;
 }
 
 .head-group__name {
     font-size: 24px;
-    font-weight:bolder;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     color: var(--gray-text);
 }
 
@@ -173,14 +196,19 @@ onUnmounted(() => {
     align-items: start;
 }
 .data-group__title {
-    font-weight: bold;
-    color: var(--gray-text);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--primary);
     padding: 0px;
+    line-height: 1.6;
 }
 
-.data-group__descript{
+.data-group__descript {
     color: var(--content-color);
-    padding: 15px 0px;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    padding: 12px 0px;
 }
 
 ul {
@@ -196,7 +224,6 @@ ul {
 
 .social-icons i {
     font-size: 1.5rem;
-    margin-right: 0.5rem;
     cursor: pointer;
 }
 
@@ -205,7 +232,7 @@ ul {
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    gap: 5px;
-    padding: 10px;
+    gap: 8px;
+    padding: 8px 0;
 }
 </style>

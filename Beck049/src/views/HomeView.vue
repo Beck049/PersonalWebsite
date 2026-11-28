@@ -68,87 +68,149 @@ onMounted(() => {
 <style scoped>
 .portfolio-container {
   display: flex;
-  min-height: 100vh;
+  min-height: calc(100vh - 64px);
   width: 100%;
   background-color: var(--bg-color-1);
+  background-image:
+    radial-gradient(circle at 18% 30%, rgba(34, 211, 238, 0.09) 0%, transparent 45%),
+    radial-gradient(circle at 82% 70%, rgba(129, 140, 248, 0.08) 0%, transparent 45%),
+    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
 }
 
 .left-block, .right-block {
-  padding: 2rem;
+  padding: 3rem 4rem;
   flex: 1;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
-  align-content: center;
 }
 
 .right-block {
-  background-color: #444;
-  opacity: 0.5;
+  position: relative;
+  overflow: hidden;
+  align-items: center;
+  border-left: 1px solid rgba(148, 163, 184, 0.1);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.12) 0%, rgba(52, 211, 153, 0.04) 40%, transparent 70%);
 }
 
-@media (max-width: 980px) {
+.right-block::before {
+  content: '';
+  position: absolute;
+  width: min(460px, 84%);
+  height: 310px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 24px 20px, #ef4444 4.5px, transparent 5px),
+    radial-gradient(circle at 42px 20px, #f59e0b 4.5px, transparent 5px),
+    radial-gradient(circle at 60px 20px, #10b981 4.5px, transparent 5px),
+    linear-gradient(180deg, rgba(30, 41, 59, 0.85) 0px, rgba(30, 41, 59, 0.85) 38px, rgba(10, 14, 23, 0.92) 39px, rgba(9, 12, 18, 0.96) 100%);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    0 0 40px rgba(34, 211, 238, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.right-block::after {
+  content: "beck049@cyber-node:~\A\A$ whoami\A  > Beck Xiao // CS M.S. @ NTHU\A\A$ cat /etc/focus.conf\A  [01] Full-Stack & Cloud Architecture\A  [02] Cybersecurity & Binary Analysis\A  [03] AI / Biomedical Algorithms\A\A$ status --live\A  ● READY_FOR_CHALLENGE";
+  position: relative;
+  z-index: 1;
+  width: min(460px, 84%);
+  padding: 54px 26px 24px;
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #cbd5e1;
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.15);
+  box-sizing: border-box;
+}
+
+@media (max-width: 1200px) {
   .right-block {
-    display: none; /* Stack elements vertically */
+    display: none;
   }
 
   .left-block {
-    flex: none; /* Prevent stretching */
+    flex: none;
     width: 100%;
-    height: 100vh;
+    min-height: calc(100vh - 64px);
+    padding: 2rem 1.75rem;
   }
 }
 
 h1 {
-  font-size: 4rem;
-  color: var(--gray-text);
+  font-size: 3.8rem;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
   font-weight: 800;
+  background: linear-gradient(135deg, #f8fafc 25%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.5rem;
 }
 
 h2 {
-  font-size: 2rem;
+  font-family: var(--font-mono);
+  font-size: 1.75rem;
   color: var(--secondary);
-  font-weight: 800;
+  font-weight: 700;
+  min-height: 2.5rem;
 }
+
+h2::before {
+  content: '$ ';
+  color: var(--primary);
+  opacity: 0.85;
+}
+
 @media (max-width: 450px) {
   h1 {
-    font-size: 3.6rem;
+    font-size: 2.8rem;
   }
   h2 {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
   }
 }
 
 .cursor {
-  font-weight:bolder;
-  animation: blink 0.7s infinite;
+  font-weight: 800;
+  color: var(--primary);
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+  animation: blink 0.8s steps(2, start) infinite;
 }
 @keyframes blink {
-  50% {opacity: 0; }
+  50% { opacity: 0; }
 }
 
 p {
   color: var(--content-color);
-  font-size: 1rem;
-  margin: 1rem 0;
-  max-width: 35rem;
+  font-size: 1.02rem;
+  line-height: 1.8;
+  margin: 1.25rem 0;
+  max-width: 36rem;
 }
 
 .buttons {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1.5rem;
-  margin: 2rem 0rem;
+  margin: 1.75rem 0rem;
 }
 
-.social-icons{
+.social-icons {
   display: flex;
-  gap: 10px;
+  gap: 12px;
 }
 
 .social-icons i {
   font-size: 1.5rem;
-  margin-right: 0.5rem;
   cursor: pointer;
 }
-
-
 </style>

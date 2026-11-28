@@ -24,32 +24,42 @@
   .download-btn {
     display: flex;
     align-items: center;
-    padding: 12px 12px;
-    font-size: 20px;
-    color: var(--accent-1);
-    background: #DCDCDC30;
-    border: 2px solid var(--accent-1);
-    border-radius: 5px;
+    padding: 12px 22px;
+    font-size: 1rem;
+    font-family: var(--font-mono);
+    color: var(--primary);
+    background: rgba(34, 211, 238, 0.08);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    border-radius: 10px;
     cursor: pointer;
-    transition: all 0.3s ease;
-    border-radius: 30px;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
   }
 
   .download-btn:hover {
-    background-color: var(--secondary);
-    color: var(--gray-text);
-    transform: scale(1.1);
+    background-color: rgba(34, 211, 238, 0.16);
+    border-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 0 24px rgba(34, 211, 238, 0.28);
+    transform: translateY(-2px);
   }
 
-  .download-btn p{
-    font-weight: bolder;
+  .download-btn p {
+    font-weight: 600;
+    letter-spacing: 0.02em;
   }
 
   .icon {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     margin-left: 10px;
-    justify-content: flex-end;
+    filter: hue-rotate(-75deg) brightness(1.25);
+    transition: transform 0.25s ease, filter 0.25s ease;
+  }
+
+  .download-btn:hover .icon {
+    filter: hue-rotate(-75deg) brightness(1.6);
+    transform: translateY(1px);
   }
   </style>
   

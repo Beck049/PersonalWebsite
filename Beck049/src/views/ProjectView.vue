@@ -144,61 +144,76 @@ export default {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding-top: 3rem;
-  background: var(--bg-color-1);
-  min-height: 100vh
+  padding-top: 3.5rem;
+  padding-bottom: 4rem;
+  background-color: var(--bg-color-1);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(34, 211, 238, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 80% 60%, rgba(129, 140, 248, 0.06) 0%, transparent 45%),
+    linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  min-height: 100vh;
 }
 h1 {
-  font-size: 60px;
+  font-family: var(--font-mono);
+  font-size: 3.2rem;
   font-weight: 800;
+  letter-spacing: -0.02em;
   text-align: center;
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #f8fafc 30%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.category{
+.category {
   width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-wrap: wrap;
-  gap: 15px;
-  padding: 10px;
-  margin-bottom: 3rem;
+  gap: 12px;
+  padding: 10px 20px;
+  margin-bottom: 2.5rem;
 }
 .category div {
-  border-radius: 25px;
-  padding: 5px 25px;
-  background: var(--accent-1);
-  opacity: 0.3;
-  font-weight: bolder;
-  font-size: 1.2rem;
-  color: var(--gray-text);
+  font-family: var(--font-mono);
+  border-radius: 8px;
+  padding: 7px 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--content-color);
+  transition: all 0.25s ease;
 }
 .category div:hover {
-  transform: scale(1.1);
-  transition: transform 0.2s ease-in-out;
-  opacity: 0.6;
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, 0.45);
+  color: var(--gray-text);
+  background: rgba(34, 211, 238, 0.08);
   cursor: pointer;
 }
-@media (max-width: 450px) {
+@media (max-width: 550px) {
   h1 {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     font-weight: 800;
     text-align: center;
   }
   .category div {
-    border-radius: 25px;
-    padding: 5px 10px;
-    background: var(--accent-1);
-    opacity: 0.3;
-    font-weight: bolder;
-    font-size: 0.8rem;
-    color: var(--gray-text);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
   }
 }
 .chosen {
-  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);  
-  opacity: 0.8 !important;
+  background: rgba(34, 211, 238, 0.14) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.22);
 }
-.project{
-  width:100%;
+.project {
+  width: 100%;
 }
 </style>

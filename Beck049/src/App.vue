@@ -14,6 +14,6 @@ import Foot from './components/Footer.vue'
 
 <style scoped>
 .router_view {
-  width: 100vw;
+  width: 100%;
 }
 </style>

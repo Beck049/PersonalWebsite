@@ -45,36 +45,53 @@ const toggleDropdown = (input) => {
 <style scoped>
 .lang-container {
     position: fixed;
-    bottom: 15px;
-    right: 15px;
+    bottom: 20px;
+    right: 20px;
     display: flex;
     align-items: center;
-    background-color: #dddddd;
+    background: rgba(15, 22, 36, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(34, 211, 238, 0.35);
     border-radius: 25px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 16px rgba(34, 211, 238, 0.12);
     z-index: 999;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .lang-container:hover {
-    background-color: #d0d0d0;
+    border-color: var(--primary);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6), 0 0 20px rgba(34, 211, 238, 0.24);
 }
 
 .lang-button {
-    width: 50px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
     display: flex;
     justify-content: center;
     align-items: center;
     cursor: pointer;
-    transition: background-color 0.3s ease;
 }
 .lang-button img {
-    width: 30px;
-    height: 30px;
+    width: 26px;
+    height: 26px;
+    filter: invert(1) brightness(0.92);
 }
 
 .lang-text {
-    padding: 10px 15px;
-    font-size: 16px;
-    color: #333;
+    font-family: var(--font-mono);
+    padding: 8px 16px 8px 4px;
+    font-size: 14px;
+    color: var(--gray-text);
+    cursor: pointer;
+}
+
+.dropdown-button {
+    padding: 3px 6px;
+    border-radius: 6px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+.dropdown-button:hover {
+    color: var(--primary);
+    background: rgba(34, 211, 238, 0.1);
 }
 </style>

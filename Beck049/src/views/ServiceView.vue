@@ -12,11 +12,14 @@ import ServiceList from '../components/ServiceList.vue'
 .service {
   padding: 3rem;
   background: var(--bg-color-1);
+  min-height: 100vh;
 }
 h1 {
-  font-size: 60px;
+  font-family: var(--font-mono);
+  font-size: 3.2rem;
   font-weight: 800;
   text-align: center;
   margin-bottom: 2rem;
+  color: var(--gray-text);
 }
 </style>

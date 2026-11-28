@@ -49,80 +49,114 @@ import Tag from '../components/Tag.vue'
 
 <style scoped>
 .project-section {
-  width:100%;
-  padding: 50px 150px;
+  width: 100%;
+  padding: 46px 150px;
   display: flex;
   flex-direction: row;
   align-content: center;
-
   justify-content: space-between;
   position: relative;
 }
 
 .project-period {
-  color: var(--content-color);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--secondary);
+  margin-bottom: 4px;
 }
 .project-head {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width:60%;
+  width: 60%;
   min-height: 300px;
   margin-right: -80px;
-
   position: relative;
   z-index: 2;
   bottom: 5px;
 }
 .project-content {
-  background: radial-gradient(farthest-corner, var(--primary), #2C2C2C99);
-  padding: 1rem;
-  border-radius: 0.5rem;
-  color: var(--content-color);
-  font-weight: bold;
+  background: rgba(12, 17, 29, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+  padding: 1.25rem 1.4rem;
+  border-radius: 12px;
+  color: #cbd5e1;
+  font-weight: 400;
+  line-height: 1.75;
+  margin-top: 8px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.project-section:hover .project-content {
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(34, 211, 238, 0.08);
 }
 .project-title {
-  font-size: 2rem;
-  color: var(--secondary);
+  font-size: 1.85rem;
+  color: var(--gray-text);
   font-weight: 800;
+  letter-spacing: -0.01em;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+.project-title:hover {
+  color: var(--primary);
+  text-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
 }
 
 .project-frame {
   width: 500px;
   height: 300px;
-  border-radius: 30px;
-  
+  border-radius: 18px;
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
   background-image: v-bind("`url(${image})`");
   background-position: center;
   background-repeat: no-repeat;
-  background-size: 130%;
-  
+  background-size: cover;
+  filter: brightness(0.84) contrast(1.06);
   position: absolute;
   right: 150px;
   z-index: 1;
-
   transform: scale(1);
   transform-origin: center;
+  transition: transform 0.35s ease, filter 0.35s ease, border-color 0.35s ease;
+}
+
+.project-section:hover .project-frame {
+  filter: brightness(0.96) contrast(1.06);
+  border-color: rgba(34, 211, 238, 0.35);
 }
 
 .tag-group {
   width: 100%;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-start;
   align-items: center;
-  gap: 5px;
-  padding: 10px;
+  gap: 8px;
+  padding: 12px 2px;
 }
 
-@media (max-width: 450px)  {
+@media (max-width: 1024px) {
   .project-section {
-    gap: 0px;
-    width:100%;
-    padding: 10px 0px;
+    padding: 36px 40px;
+  }
+  .project-frame {
+    right: 40px;
+    width: 420px;
+  }
+}
+
+@media (max-width: 750px) {
+  .project-section {
+    gap: 10px;
+    width: 100%;
+    padding: 16px 0px;
     display: flex;
     flex-direction: column;
     align-content: center;
-
     justify-content: space-between;
     position: relative;
   }
@@ -130,30 +164,26 @@ import Tag from '../components/Tag.vue'
     display: flex;
     flex-direction: column;
     justify-content: center;
-    width:60%;
+    width: 82%;
     min-height: 0px;
     margin-right: 0px;
     align-self: center;
-
     position: relative;
     z-index: 2;
-    bottom: 5px;
+    bottom: 0;
   }
-  
+
   .project-frame {
-    width: 250px;
-    height: 150px;
-    border-radius: 30px;
-    
+    width: 500px;
+    height: 300px;
+    border-radius: 16px;
     background-image: v-bind("`url(${image})`");
     background-position: center;
     background-repeat: no-repeat;
-    background-size: 130%;
-    
+    background-size: cover;
     position: relative;
     right: 0px;
     z-index: 1;
-  
     transform: scale(1);
     transform-origin: center;
     align-self: center;
