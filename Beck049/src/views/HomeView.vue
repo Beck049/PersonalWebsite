@@ -59,7 +59,7 @@ onMounted(() => {
     </div>
   </div>
 
-  <!--WhatIDo/-->
+  <WhatIDo rnafolding-url="/project/cdsfolding/" omni-kit-url="/project/omnikit/" />
 
   <MyStack/>
 

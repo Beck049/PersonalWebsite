@@ -21,7 +21,7 @@ const tools = [
   },
   {
     id: 'quiz-vault',
-    Display: true,
+    Display: false,
     title: 'Quiz Vault',
     subtitle: '歷屆考卷',
     description: '搜尋歷屆考卷、瀏覽題目並展開解答。',

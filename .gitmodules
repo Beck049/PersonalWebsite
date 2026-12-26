@@ -1,0 +1,6 @@
+[submodule "CDSfolding_Frontend"]
+	path = Beck049/projects/CDSfolding_Frontend
+	url = https://github.com/Beck049/CDSfolding_Frontend
+[submodule "OmniKit"]
+	path = Beck049/projects/OmniKit
+	url = https://github.com/Beck049/OmniKit
