@@ -35,6 +35,9 @@ function trailingSlashRedirectPlugin(): Plugin {
     configurePreviewServer(server) {
       server.middlewares.use(redirect)
     },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: '.nojekyll', source: '' })
+    },
   }
 }
 
